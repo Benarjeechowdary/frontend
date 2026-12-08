@@ -1,78 +1,62 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>Login</title>
-</head>
-<body>
-
+  </head>
+  <body>
     <h2>Login</h2>
 
     <form id="loginForm">
-        <input
-            type="email"
-            id="email"
-            placeholder="Email"
-            required
-        />
+      <input type="email" id="email" placeholder="Email" required />
 
-        <br><br>
+      <br /><br />
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Password"
-            required
-        />
+      <input type="password" id="password" placeholder="Password" required />
 
-        <br><br>
+      <br /><br />
 
-        <button type="submit">Login</button>
+      <button type="submit">Login</button>
     </form>
 
     <p id="message"></p>
 
     <script>
-        const API_URL = "http://127.0.0.1:8000";
+      const API_URL = "https://backend-lnmo.onrender.com";
 
-        document.getElementById("loginForm")
-            .addEventListener("submit", async (event) => {
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (event) => {
+          event.preventDefault();
 
-                event.preventDefault();
+          const email = document.getElementById("email").value;
+          const password = document.getElementById("password").value;
 
-                const email = document.getElementById("email").value;
-                const password = document.getElementById("password").value;
+          try {
+            const response = await fetch(`${API_URL}/login`, {
+              method: "POST",
 
-                try {
-                    const response = await fetch(`${API_URL}/login`, {
-                        method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
 
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            email: email,
-                            password: password
-                        })
-                    });
-
-                    const data = await response.json();
-
-                    if (response.ok) {
-                        document.getElementById("message").innerText =
-                            data.message;
-                    } else {
-                        document.getElementById("message").innerText =
-                            data.detail;
-                    }
-
-                } catch (error) {
-                    document.getElementById("message").innerText =
-                        "Unable to connect to server";
-                }
+              body: JSON.stringify({
+                email: email,
+                password: password,
+              }),
             });
-    </script>
 
-</body>
+            const data = await response.json();
+
+            if (response.ok) {
+              document.getElementById("message").innerText = data.message;
+            } else {
+              document.getElementById("message").innerText = data.detail;
+            }
+          } catch (error) {
+            document.getElementById("message").innerText =
+              "Unable to connect to server";
+          }
+        });
+    </script>
+  </body>
 </html>
